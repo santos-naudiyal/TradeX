@@ -1,28 +1,16 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="TradeX — Real-time markets. Precise execution.">
+  <meta name="theme-color" content="#080D17">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="TradeX">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
@@ -31,16 +19,52 @@
 
   <title>TradeX</title>
   <link rel="manifest" href="manifest.json">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #080D17 0%, #0B1521 50%, #0D2C26 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      overflow: hidden;
+    }
+    .tradex-loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      color: #F8FAFC;
+    }
+    .tradex-loader img {
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+      box-shadow: 0 12px 40px rgba(16, 185, 129, 0.24);
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+    .tradex-loader-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+    }
+    .tradex-loader-title span {
+      color: #34D399;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.94; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <div class="tradex-loader" id="tradex-loader">
+    <img src="icons/Icon-192.png" alt="TradeX">
+    <div class="tradex-loader-title">Trade<span>X</span></div>
+  </div>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

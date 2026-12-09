@@ -17,10 +17,14 @@ class TradeXApp extends StatefulWidget {
     super.key,
     required this.dependencies,
     this.initialThemeMode = ThemeMode.light,
+    this.showSplash = false,
+    this.splashDuration = const Duration(milliseconds: 1450),
   });
 
   final AppDependencies dependencies;
   final ThemeMode initialThemeMode;
+  final bool showSplash;
+  final Duration splashDuration;
 
   @override
   State<TradeXApp> createState() => _TradeXAppState();
@@ -32,7 +36,11 @@ class _TradeXAppState extends State<TradeXApp> {
   @override
   void initState() {
     super.initState();
-    _router = createAppRouter(widget.dependencies);
+    _router = createAppRouter(
+      widget.dependencies,
+      showSplash: widget.showSplash,
+      splashDuration: widget.splashDuration,
+    );
   }
 
   @override

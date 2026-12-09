@@ -28,7 +28,12 @@ Future<void> bootstrap() async {
     _attachProfileBenchmark(dependencies);
   }
 
-  runApp(TradeXApp(dependencies: dependencies));
+  runApp(
+    TradeXApp(
+      dependencies: dependencies,
+      showSplash: !_runProfileBenchmark,
+    ),
+  );
 }
 
 void _attachProfileBenchmark(AppDependencies deps) {

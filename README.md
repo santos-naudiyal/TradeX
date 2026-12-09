@@ -1,8 +1,16 @@
-# TradeX
+<p align="center">
+  <img src="assets/branding/tradex_app_icon.png" alt="TradeX App Icon" width="112" />
+</p>
 
-**Real-time markets. Precise execution.**
+<h1 align="center">TradeX</h1>
 
-TradeX is an offline-first simulated equities trading application built with Flutter. It pairs a centralized, high-frequency mock market-data engine with integer-paise financial arithmetic, granular per-row UI rebuilds, and persistent local SQLite storage via Drift.
+<p align="center">
+  <strong>Real-time markets. Precise execution.</strong>
+</p>
+
+<p align="center">
+  Offline-first simulated equities trading application built with Flutter, pairing a high-frequency mock market-data engine with integer-paise financial arithmetic, granular per-row UI rebuilds, and persistent local SQLite storage via Drift.
+</p>
 
 ---
 
@@ -34,6 +42,27 @@ flutter pub get && flutter run
 flutter analyze
 flutter test
 ```
+
+---
+
+## Branding, App Icon & Splash Screen
+
+TradeX ships with a unified institutional obsidian-emerald brand system (`#080D17` -> `#0D2C26` with `#10B981` precision emerald accents) across native OS launchers and in-app Flutter surfaces:
+
+### 1. Cross-Platform App Icons
+- **Master Assets:** `assets/branding/tradex_app_icon.png` (`1024×1024` squircle) and `assets/branding/tradex_logo_mark.png` (`1024×1024` transparent mark).
+- **Android:** Legacy mipmap icons (`mdpi` through `xxxhdpi`) plus **Adaptive Icons** (`mipmap-anydpi-v26/ic_launcher.xml` with `drawable-nodpi/ic_launcher_foreground.png` & `ic_launcher_background.png` safe-zone framing).
+- **iOS:** Full `AppIcon.appiconset` (`20pt`–`1024pt`, opaque RGB for App Store compliance).
+- **macOS & Windows:** `AppIcon.appiconset` (`16px`–`1024px`) and multi-resolution `windows/runner/resources/app_icon.ico` (`16px`–`256px`).
+- **Web:** `web/favicon.png`, `Icon-192.png`, `Icon-512.png`, maskable PWA icons, and themed `web/manifest.json`.
+
+### 2. Zero-Flash Native Launch & Animated Splash Screen
+- **Native Cold-Start Continuity:**
+  - **Android:** `LaunchTheme` (`values`, `values-night`, `values-v31`, `values-night-v31`) with `#080D17` background, `launch_background.xml` (`drawable`, `drawable-v21`, `drawable-v23`), and Android 12+ `windowSplashScreenBackground` / `windowSplashScreenAnimatedIcon`.
+  - **iOS:** `LaunchScreen.storyboard` + `LaunchImage.imageset` (`1x`/`2x`/`3x`) matching `#080D17`.
+  - **Web:** Styled dark obsidian-emerald pre-Flutter loader in `web/index.html`.
+- **In-App Animated `SplashPage` (`lib/features/splash/`):**
+  - Renders the resolution-independent vector `TradeXBrandMark` (`CustomPainter`) with a staggered emblem scale-in, ascending emerald vector sweep, wordmark reveal, and progress sweep while Drift SQLite and `MockMarketDataService` initialize in parallel, then cross-dissolves smoothly into `/market`.
 
 ---
 
@@ -93,12 +122,16 @@ Initial simulated wallet balance: **₹10,00,000.00** (`100,000,000` paise).
 ## Architecture & Folder Structure
 
 ```text
+assets/
+├── branding/                     # Master app icon & vector logo mark PNGs
+└── fonts/                        # Bundled Inter font family (400–700)
+
 lib/
 ├── main.dart                     # App entry point
 ├── app/
 │   ├── app.dart                  # MultiBlocProvider & MaterialApp.router
 │   ├── bootstrap.dart            # Dependency initialization & benchmark hook
-│   ├── router/app_router.dart    # GoRouter (5-tab shell + ticket/confirmation/settings)
+│   ├── router/app_router.dart    # GoRouter (splash + 5-tab shell + ticket/confirmation/settings)
 │   └── theme/                    # Light/Dark themes, typography, ThemeCubit
 ├── core/
 │   ├── constants/                # AppConstants & StockMaster (10-stock universe)
@@ -109,6 +142,7 @@ lib/
 │   ├── database/                 # Drift AppDatabase & SQLite tables
 │   └── dependency_injection/     # Centralized AppDependencies container
 ├── features/
+│   ├── splash/                   # Animated branded SplashPage launch experience
 │   ├── market/                   # MockMarketDataService, MarketBloc, MarketPage
 │   ├── watchlist/                # WatchlistRepository, WatchlistBloc, WatchlistPage
 │   ├── trading/                  # TradingServiceImpl, OrderTicketBloc, Confirmation
@@ -116,7 +150,7 @@ lib/
 │   ├── orders/                   # OrdersRepository, OrdersBloc, OrdersPage
 │   ├── wallet/                   # WalletRepository, WalletCubit
 │   └── settings/                 # Theme & tick-frequency stress mode settings
-└── shared/widgets/               # AppBar, BottomNav, Search, Sparkline, Badges
+└── shared/widgets/               # AppBar, BottomNav, BrandMark, Search, Sparkline, Badges
 ```
 
 ---

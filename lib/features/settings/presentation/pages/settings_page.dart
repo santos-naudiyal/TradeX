@@ -7,6 +7,7 @@ import 'package:tradex/core/constants/app_constants.dart';
 import 'package:tradex/features/market/domain/entities/market_tick_frequency.dart';
 import 'package:tradex/features/market/presentation/bloc/market_bloc.dart';
 import 'package:tradex/shared/widgets/common_states.dart';
+import 'package:tradex/shared/widgets/tradex_brand_mark.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -183,16 +184,31 @@ class SettingsPage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  '${AppConstants.appName} v${AppConstants.appVersion}',
-                  style: TradeXTypography.stockSymbol(colors.textPrimary),
+                Row(
+                  children: [
+                    const TradeXBrandMark(size: 44, glowIntensity: 0.5),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${AppConstants.appName} v${AppConstants.appVersion}',
+                            style: TradeXTypography.stockSymbol(
+                              colors.textPrimary,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            AppConstants.appTagline,
+                            style: TradeXTypography.body(colors.accent),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  AppConstants.appTagline,
-                  style: TradeXTypography.body(colors.accent),
-                ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
                 Text(
                   'All market quotes are locally simulated in integer paise. '
                   'Watchlists, wallet balance, holdings, and order history persist offline in SQLite.',

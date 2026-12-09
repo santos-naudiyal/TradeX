@@ -8,6 +8,7 @@ import 'package:tradex/features/market/presentation/pages/market_page.dart';
 import 'package:tradex/features/orders/domain/entities/order_entity.dart';
 import 'package:tradex/features/orders/presentation/pages/orders_page.dart';
 import 'package:tradex/features/settings/presentation/pages/settings_page.dart';
+import 'package:tradex/features/splash/presentation/pages/splash_page.dart';
 import 'package:tradex/features/trading/domain/entities/trade_confirmation.dart';
 import 'package:tradex/features/trading/presentation/bloc/order_ticket_bloc.dart';
 import 'package:tradex/features/trading/presentation/pages/order_confirmation_page.dart';
@@ -17,7 +18,11 @@ import 'package:tradex/shared/widgets/global_stock_search_sheet.dart';
 import 'package:tradex/shared/widgets/tradex_navigation_bars.dart';
 
 /// Builds the application's [GoRouter] preserving state across all 5 tabs.
-GoRouter createAppRouter(AppDependencies deps) {
+GoRouter createAppRouter(
+  AppDependencies deps, {
+  bool showSplash = false,
+  Duration splashDuration = const Duration(milliseconds: 1450),
+}) {
   final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 
   void openTicket(BuildContext context, String symbol) {
@@ -37,11 +42,34 @@ GoRouter createAppRouter(AppDependencies deps) {
 
   return GoRouter(
     navigatorKey: rootNavigatorKey,
-    initialLocation: '/market',
+    initialLocation: showSplash ? '/splash' : '/market',
     routes: [
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: '/splash',
+        pageBuilder: (context, state) => CustomTransitionPage<void>(
+          key: state.pageKey,
+          transitionDuration: const Duration(milliseconds: 200),
+          transitionsBuilder: (context, animation, secondaryAnimation, child) =>
+              FadeTransition(opacity: animation, child: child),
+          child: SplashPage(
+            duration: splashDuration,
+            onCompleted: () => context.go('/market'),
+          ),
+        ),
+      ),
       StatefulShellRoute.indexedStack(
-        builder: (context, state, navigationShell) {
-          return _TradeXShell(navigationShell: navigationShell);
+        pageBuilder: (context, state, navigationShell) {
+          return CustomTransitionPage<void>(
+            key: state.pageKey,
+            transitionDuration: showSplash
+                ? const Duration(milliseconds: 360)
+                : Duration.zero,
+            transitionsBuilder:
+                (context, animation, secondaryAnimation, child) =>
+                    FadeTransition(opacity: animation, child: child),
+            child: _TradeXShell(navigationShell: navigationShell),
+          );
         },
         branches: [
           StatefulShellBranch(
